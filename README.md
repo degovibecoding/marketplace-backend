@@ -27,3 +27,23 @@ After migrations, run the seed script (requires MinIO/S3 configured; creates 100
 ```bash
 python -m scripts.seed
 ```
+
+## Tests
+
+Test pyramid: **unit** (logic, services, schemas), **integration** (API + DB, repositories), **smoke** (key HTTP scenarios).
+
+Run all tests:
+
+```bash
+pytest
+```
+
+Run by layer:
+
+```bash
+pytest tests/unit
+pytest tests/integration
+pytest tests/smoke
+```
+
+Smoke suite covers: health check, public list products, product details, admin login.
