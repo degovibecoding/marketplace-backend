@@ -29,3 +29,15 @@ class BadRequestError(AppError):
             message=message,
             details=details,
         )
+
+
+class UnauthorizedError(AppError):
+    """Missing or invalid bearer token / wrong credentials."""
+
+    def __init__(self, message: str = "Unauthorized") -> None:
+        super().__init__(
+            status_code=401,
+            error="unauthorized",
+            message=message,
+            details=None,
+        )
