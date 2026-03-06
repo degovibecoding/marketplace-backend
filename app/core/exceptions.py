@@ -53,3 +53,15 @@ class NotFoundError(AppError):
             message=message,
             details=details,
         )
+
+
+class ConflictError(AppError):
+    """Conflict (e.g. duplicate resource)."""
+
+    def __init__(self, message: str = "Conflict", details: dict[str, Any] | None = None) -> None:
+        super().__init__(
+            status_code=409,
+            error="conflict",
+            message=message,
+            details=details,
+        )
