@@ -26,6 +26,23 @@ class AdminProductService:
         self._product_repo = product_repo or ProductRepository()
         self._s3 = s3_client or S3Client(settings=get_settings())
 
+    async def list_admin_products(
+        self,
+        session: AsyncSession,
+        limit: int,
+        cursor: str | None = None,
+    ) -> tuple[list[Product], str | None]:
+        """List products for admin with attributes. Returns (items, next_cursor)."""
+        return await self._product_repo.list_admin_products(session, limit=limit, cursor=cursor)
+
+    async def get_admin_product(
+        self,
+        session: AsyncSession,
+        product_id: UUID,
+    ) -> Product | None:
+        """Get product by id with attributes for admin."""
+        return await self._product_repo.get_admin_product(session, product_id)
+
     async def create_product(
         self,
         session: AsyncSession,
