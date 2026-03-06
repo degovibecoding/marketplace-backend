@@ -100,8 +100,8 @@ class S3Client:
         """Generate presigned GET URL for the object. expires_in in seconds."""
         s = self._settings
         async with aioboto3.Session().client("s3", **_session_kwargs(s)) as client:
-            # generate_presigned_url is sync (no I/O), same as boto3
-            url = client.generate_presigned_url(
+            # In aioboto3 all client methods are async and must be awaited
+            url = await client.generate_presigned_url(
                 "get_object",
                 Params={"Bucket": s.s3_bucket, "Key": key},
                 ExpiresIn=expires_in,

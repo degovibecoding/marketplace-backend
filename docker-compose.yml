@@ -1,0 +1,50 @@
+# PostgreSQL, MinIO, Backend. Run: docker compose up -d
+# Seed (optional): docker compose run --rm --entrypoint python backend -m scripts.seed
+# API: http://localhost:8000  Docs: http://localhost:8000/docs
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: marketplace
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes:
+      - minio_data:/data
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+
+  backend:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file: .env
+    environment:
+      DATABASE__URL: postgresql+asyncpg://postgres:postgres@postgres:5432/marketplace
+      S3__ENDPOINT_URL: http://minio:9000
+      S3__PUBLIC_BASE_URL: http://localhost:9000/marketplace
+      ADMIN__PASSWORD_HASH: $$2b$$12$$pqchg5O2.ziZKpXLFCj6Xe7lNUAzow9r3pfIacdJ7mjn0JzGwpbge
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata: {}
+  minio_data: {}

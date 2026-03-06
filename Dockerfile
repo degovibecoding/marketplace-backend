@@ -10,11 +10,9 @@ COPY scripts ./scripts
 COPY alembic ./alembic
 COPY alembic.ini ./
 
-RUN pip install --no-cache-dir . "psycopg2-binary"
+RUN pip install --no-cache-dir . "psycopg2-binary" "pwdlib[bcrypt]" "python-multipart"
 
 EXPOSE 8000
 
 # Run migrations then start uvicorn (override with docker run ... uvicorn ... to skip migrations)
-COPY entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh
-ENTRYPOINT ["/entrypoint.sh"]
+ENTRYPOINT ["sh", "-c", "python -m alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000"]

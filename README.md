@@ -2,6 +2,62 @@
 
 Backend for the Marketplace prototype (FastAPI, PostgreSQL, MinIO).
 
+## Docker Compose (рекомендуется)
+
+Поднять всю инфраструктуру и backend одной командой:
+
+```bash
+docker compose up -d
+```
+
+Сервисы:
+- **Backend API**: http://localhost:8000
+- **OpenAPI (Swagger)**: http://localhost:8000/docs
+- **PostgreSQL**: localhost:5432 (user `postgres`, password `postgres`, DB `marketplace`)
+- **MinIO**: http://localhost:9000 (API), http://localhost:9001 (консоль), логин/пароль `minioadmin`
+
+Админ в compose: логин `admin`, пароль `admin` (для тестов).
+
+### Ручное тестирование API
+
+1. **Проверка здоровья**  
+   `GET http://localhost:8000/health` — ответ `{"status":"ok"}`.
+
+2. **Документация**  
+   Открыть в браузере: http://localhost:8000/docs — все эндпоинты и «Try it out».
+
+3. **Публичный каталог (без авторизации)**  
+   - Список товаров: `GET http://localhost:8000/v1/public/products?limit=10`  
+   - Детали товара: `GET http://localhost:8000/v1/public/products/{product_id}` (id из списка).
+
+4. **Логин админа**  
+   - `POST http://localhost:8000/v1/admin/auth/login`  
+   - Body (JSON): `{"username":"admin","password":"admin"}`  
+   - В ответе — `access_token`. Использовать в заголовке: `Authorization: Bearer <token>`.
+
+5. **Защищённые эндпоинты админа**  
+   - Текущий админ: `GET http://localhost:8000/v1/admin/auth/me` с заголовком `Authorization: Bearer <token>`.  
+   - Список товаров админа: `GET http://localhost:8000/v1/admin/products?limit=10` с тем же заголовком.  
+   - Аналогично: продавцы, офферы — см. разделы в Swagger.
+
+6. **Загрузка изображения к товару**  
+   - Создайте товар: `POST /v1/admin/products` (JSON: name, price, stock, attributes).  
+   - Загрузите картинку: `POST /v1/admin/products/{product_id}/image` — тело запроса: **multipart/form-data**, поле **`file`** (файл).  
+   - Допустимые форматы: JPEG, PNG, WebP; макс. 5 MB.  
+   - В Swagger: Authorize → в разделе AdminProducts выбрать `POST /v1/admin/products/{product_id}/image` → Try it out → указать `product_id` → в поле **file** нажать "Choose File" и выбрать изображение → Execute.  
+
+Через Swagger (http://localhost:8000/docs): нажать «Authorize», ввести `Bearer <ваш_access_token>`, затем вызывать любые эндпоинты.
+
+### Seed в Docker
+
+Если нужны тестовые товары/офферы, запустить seed с переопределением entrypoint (в основном контейнере запускаются миграции и uvicorn):
+
+```bash
+docker compose run --rm --entrypoint python backend -m scripts.seed
+```
+
+При ошибке с timezone в seed — БД пустая, но API и логин работают; товары можно добавить через админ-API (Swagger).
+
 ## Setup
 
 1. Copy `.env.example` to `.env` and set variables (see [Environment](#environment)).
