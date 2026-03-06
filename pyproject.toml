@@ -27,6 +27,7 @@ dev = [
     "pytest-asyncio",
     "httpx",
     "asgi-lifespan",
+    "aiosqlite",
     "ruff",
 ]
 

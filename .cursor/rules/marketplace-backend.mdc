@@ -31,6 +31,3 @@ session = SessionLocal()
 - Prefer explicit errors and small functions over long procedural blocks.
 - Document code as you write it, but keep explanations short and clear; avoid long comments that quickly become obsolete.
 - Do not document every simple function; prioritize module-level docs when needed and add comments only for complex or confusing functions.
-
-## Docker
-All infrastructure (Postgress and so on) build using docker, create and modify docker files as necessary
