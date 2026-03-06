@@ -41,3 +41,15 @@ class UnauthorizedError(AppError):
             message=message,
             details=None,
         )
+
+
+class NotFoundError(AppError):
+    """Resource not found (product, seller, offer)."""
+
+    def __init__(self, message: str = "Not found", details: dict[str, Any] | None = None) -> None:
+        super().__init__(
+            status_code=404,
+            error="not_found",
+            message=message,
+            details=details,
+        )
