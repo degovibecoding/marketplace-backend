@@ -45,7 +45,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "ai.playground.ignore.import.keys.banner.in.settings": "true",
-    "git-widget-placeholder": "feature/step-3-seed-data",
+    "git-widget-placeholder": "master",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -94,7 +94,7 @@
       <workItem from="1772775414745" duration="327000" />
       <workItem from="1772775750599" duration="2757000" />
       <workItem from="1772779265895" duration="353000" />
-      <workItem from="1772780241600" duration="8630000" />
+      <workItem from="1772780241600" duration="9084000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
