@@ -17,3 +17,15 @@ class AppError(Exception):
         self.error = error
         self.message = message
         self.details = details
+
+
+class BadRequestError(AppError):
+    """Semantically invalid request (e.g. cursor and offset used together)."""
+
+    def __init__(self, message: str, details: dict[str, Any] | None = None) -> None:
+        super().__init__(
+            status_code=400,
+            error="bad_request",
+            message=message,
+            details=details,
+        )
