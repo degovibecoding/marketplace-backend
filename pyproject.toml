@@ -28,6 +28,7 @@ dev = [
     "httpx",
     "asgi-lifespan",
     "aiosqlite",
+    "psycopg2-binary",
     "ruff",
 ]
 
