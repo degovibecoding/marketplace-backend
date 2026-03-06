@@ -4,11 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="7d66c895-2605-4ddb-8d20-b022655bd93f" name="Changes" comment="initial commit">
-      <change beforePath="$PROJECT_DIR$/.cursorignore" beforeDir="false" afterPath="$PROJECT_DIR$/.cursorignore" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pyproject.toml" beforeDir="false" afterPath="$PROJECT_DIR$/pyproject.toml" afterDir="false" />
-    </list>
+    <list default="true" id="7d66c895-2605-4ddb-8d20-b022655bd93f" name="Changes" comment="initial commit" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -49,7 +45,7 @@
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "ai.playground.ignore.import.keys.banner.in.settings": "true",
-    "git-widget-placeholder": "feature/step-1-postgres-models",
+    "git-widget-placeholder": "feature/step-3-seed-data",
     "ignore.virus.scanning.warn.message": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -98,7 +94,7 @@
       <workItem from="1772775414745" duration="327000" />
       <workItem from="1772775750599" duration="2757000" />
       <workItem from="1772779265895" duration="353000" />
-      <workItem from="1772780241600" duration="7862000" />
+      <workItem from="1772780241600" duration="8630000" />
     </task>
     <task id="LOCAL-00001" summary="initial commit">
       <option name="closed" value="true" />
