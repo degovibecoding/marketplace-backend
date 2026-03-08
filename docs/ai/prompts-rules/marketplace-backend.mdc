@@ -1,0 +1,33 @@
+---
+description: Python best practices and backend structure for marketplace
+alwaysApply: false
+---
+# Marketplace Backend — Python Practices
+
+## Architecture
+Respect the layered structure. Do not skip layers.
+- **api/** — HTTP only: routes, dependencies, status codes, mapping request/response ↔ service.
+- **services/** — business logic and transactions.
+- **repositories/** — data access (SQLAlchemy queries only).
+- **models/** — ORM models.
+- **schemas/** — Pydantic DTOs for API; do not expose ORM models in responses.
+- **core/** — config, db, security, exceptions, logging.
+
+## Async
+Use `async def` for any code that touches the DB or I/O. Do not use sync SQLAlchemy in request handlers. Obtain the session via FastAPI dependency injection; do not create the session inside handlers.
+
+```python
+# ✅ Session from Depends; async def
+async def get_product(product_id: UUID, session: AsyncSession = Depends(get_session)):
+    return await product_repo.get_by_id(session, product_id)
+
+# ❌ Do not create session in handler
+session = SessionLocal()
+```
+
+## Python practices
+- Use type hints for function arguments and return values.
+- Keep functions focused; extract helpers when logic grows.
+- Prefer explicit errors and small functions over long procedural blocks.
+- Document code as you write it, but keep explanations short and clear; avoid long comments that quickly become obsolete.
+- Do not document every simple function; prioritize module-level docs when needed and add comments only for complex or confusing functions.
