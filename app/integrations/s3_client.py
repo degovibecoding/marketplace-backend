@@ -7,9 +7,18 @@ import logging
 from typing import Any
 
 import aioboto3
+from botocore.config import Config
 from botocore.exceptions import ClientError
 
 from app.core.config import Settings, get_settings
+
+# Best-effort operations (e.g. delete after DB commit) use short timeout and no retries
+# so the API responds quickly when S3/MinIO is unavailable.
+_S3_BEST_EFFORT_CONFIG = Config(
+    connect_timeout=5,
+    read_timeout=5,
+    retries={"mode": "standard", "total_max_attempts": 1},
+)
 
 logger = logging.getLogger(__name__)
 
@@ -83,10 +92,12 @@ class S3Client:
             )
 
     async def delete_object(self, key: str) -> None:
-        """Delete object by key. Best-effort; log and ignore if it fails."""
+        """Delete object by key. Best-effort; log and ignore if it fails. Uses short timeout."""
         s = self._settings
         try:
-            async with aioboto3.Session().client("s3", **_session_kwargs(s)) as client:
+            async with aioboto3.Session().client(
+                "s3", config=_S3_BEST_EFFORT_CONFIG, **_session_kwargs(s)
+            ) as client:
                 await client.delete_object(Bucket=s.s3_bucket, Key=key)
         except Exception as e:
             logger.warning("Failed to delete object %s: %s", key, e)
