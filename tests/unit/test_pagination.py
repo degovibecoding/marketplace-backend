@@ -11,14 +11,16 @@ from app.core.pagination import decode_cursor, encode_cursor
 
 
 def test_encode_decode_cursor_roundtrip() -> None:
-    """Encode then decode returns same (created_at, id)."""
+    """Encode then decode returns same (created_at, id); decode always yields naive UTC."""
     created_at = datetime(2026, 3, 6, 12, 0, 0, tzinfo=timezone.utc)
     id_ = UUID("12345678-1234-5678-1234-567812345678")
     encoded = encode_cursor(created_at, id_)
     assert isinstance(encoded, str)
     decoded = decode_cursor(encoded)
     assert decoded is not None
-    assert decoded[0] == created_at
+    # Decode returns naive UTC to match DB column type
+    expected_naive = created_at.replace(tzinfo=None)
+    assert decoded[0] == expected_naive
     assert decoded[1] == id_
 
 
